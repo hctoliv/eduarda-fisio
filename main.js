@@ -8,6 +8,9 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const hasGsap = !!(window.gsap && window.ScrollTrigger);
+
+  /* ================= celular sem zoom (pinça e toque duplo, inclusive iPhone) ================= */
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault()));
   const motion = hasGsap && !reduce;
 
   /* ================= regiões do corpo (mapa + formulário) ================= */
@@ -56,7 +59,11 @@
 
   // vídeos só tocam quando aparecem
   const vio = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting && !reduce) e.target.play().catch(() => {}); else e.target.pause();
+    const v = e.target;
+    if (e.isIntersecting) {
+      if (v.dataset.src && !v.getAttribute('src')) v.src = v.dataset.src;
+      if (!reduce) v.play().catch(() => {});
+    } else v.pause();
   }), { threshold: .1 });
   $$('video').forEach(v => vio.observe(v));
 
@@ -75,10 +82,11 @@
     lenis = new Lenis({ lerp: .085, smoothWheel: true });
     lenis.stop();
   }
-  const scrollToEl = target => {
-    if (!target) return;
-    if (lenis) lenis.scrollTo(target, { duration: 1.6 });
-    else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  const scrollToEl = (target, offset = 0) => {
+    if (target === undefined || target === null) return;
+    if (lenis) { lenis.scrollTo(target, { duration: 1.6, offset }); return; }
+    if (typeof target === 'number') { scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' }); return; }
+    scrollTo({ top: target.getBoundingClientRect().top + scrollY + offset, behavior: reduce ? 'auto' : 'smooth' });
   };
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href');
@@ -94,12 +102,25 @@
     l.innerHTML = `<input type="checkbox" name="queixa" value="${s.chip}" data-chip="${k}"><span>${s.chip}</span>`;
     chipsBox.append(l);
   });
+  const pills = $('[data-b-pills]');
+  Object.entries(SPOTS).forEach(([k, s]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.pill = k; b.textContent = s.chip; b.setAttribute('aria-pressed', k === 'joelho');
+    b.addEventListener('click', () => pick(k, false));
+    pills.append(b);
+  });
   const card = $('.body__card'), bRegion = $('[data-b-region]'), bTitle = $('[data-b-title]'), bText = $('[data-b-text]');
   let current = 'joelho';
-  const pick = k => {
+  const pick = (k, fromMap) => {
     if (!SPOTS[k]) return;
     current = k;
     $$('.spot').forEach(s => s.classList.toggle('is-active', s.dataset.spot === k));
+    $$('[data-pill]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pill === k));
+    // no celular o cartão fica abaixo do corpo: traz a resposta para a vista
+    if (fromMap) {
+      const r = card.getBoundingClientRect();
+      if (r.bottom > innerHeight - 20) scrollToEl(card, -(innerHeight - r.height - 40));
+    }
     card.classList.add('is-swap');
     setTimeout(() => {
       bRegion.textContent = SPOTS[k].r; bTitle.textContent = SPOTS[k].t; bText.textContent = SPOTS[k].p;
@@ -107,8 +128,8 @@
     }, 220);
   };
   $$('.spot').forEach(s => {
-    s.addEventListener('click', () => pick(s.dataset.spot));
-    s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(s.dataset.spot); } });
+    s.addEventListener('click', () => pick(s.dataset.spot, true));
+    s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(s.dataset.spot, false); } });
   });
   $('.spot[data-spot="joelho"]').classList.add('is-active');
   const form = $('[data-form]');
@@ -213,6 +234,10 @@
   tickLoop();
 
   /* ================= barra, nav, flutuante ================= */
+  const lightSecs = $$('.manifesto, .areas, .method, .about, .feed');
+  const bookSec = $('#agendar');
+  let floatOff = false;
+  new IntersectionObserver(([e]) => { floatOff = e.isIntersecting; float.classList.toggle('is-off', floatOff); }, { threshold: .15 }).observe(bookSec);
   const bar = $('[data-progress]');
   let lastY = 0, heroEnd = innerHeight;
   const onScroll = y => {
@@ -223,6 +248,8 @@
     nav.classList.toggle('is-hidden', past && y > lastY + 2 && !nav.classList.contains('is-open'));
     if (y < lastY - 2) nav.classList.remove('is-hidden');
     float.classList.toggle('is-on', past);
+    const probe = nav.offsetHeight / 2;
+    nav.classList.toggle('is-light', lightSecs.some(sec => { const r = sec.getBoundingClientRect(); return r.top <= probe && r.bottom > probe; }));
     lastY = y;
   };
 

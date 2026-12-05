@@ -174,14 +174,23 @@
     document.documentElement.classList.add('has-cursor');
     const cur = $('.cursor'), dot = $('.cursor__dot'), ring = $('.cursor__ring'), label = $('[data-cursor-label]');
     let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    const aim = el => {
+      const lab = el && el.closest('[data-cursor]');
+      cur.classList.toggle('is-label', !!lab);
+      if (lab) label.textContent = lab.dataset.cursor;
+      cur.classList.toggle('is-hover', !lab && !!(el && el.closest('a, button, .spot, label')));
+    };
     addEventListener('pointermove', e => {
       mx = e.clientX; my = e.clientY;
       dot.style.transform = `translate(${mx}px, ${my}px)`;
-      const lab = e.target.closest('[data-cursor]');
-      cur.classList.toggle('is-label', !!lab);
-      if (lab) label.textContent = lab.dataset.cursor;
-      cur.classList.toggle('is-hover', !lab && !!e.target.closest('a, button, .spot, label'));
+      aim(e.target);
     });
+    // a rolagem pela roda não dispara pointermove: confere o que está sob o cursor
+    let aimQueued = false;
+    addEventListener('scroll', () => {
+      if (aimQueued) return; aimQueued = true;
+      requestAnimationFrame(() => { aimQueued = false; aim(document.elementFromPoint(mx, my)); });
+    }, { passive: true });
     const loop = () => { rx += (mx - rx) * .16; ry += (my - ry) * .16; ring.style.transform = `translate(${rx}px, ${ry}px)`; requestAnimationFrame(loop); };
     loop();
     $$('[data-magnetic]').forEach(el => {
@@ -314,8 +323,8 @@
   const light = (words, p) => { const lit = Math.round(p * words.length); words.forEach((w, k) => w.classList.toggle('on', k < lit)); };
   const orb = $('[data-orb]');
   mm.add('(min-width: 761px)', () => {
-    gsap.fromTo(orb, { scale: .55, opacity: 0, rotate: -8, yPercent: -50 }, {
-      scale: 1, opacity: 1, rotate: 0, yPercent: -50, ease: 'none',
+    gsap.fromTo(orb, { scale: .55, opacity: 0, rotate: -8, y: 0, yPercent: -50 }, {
+      scale: 1, opacity: 1, rotate: 0, y: 0, yPercent: -50, ease: 'none',
       scrollTrigger: { trigger: '[data-manifesto]', start: 'top 60%', end: 'top top', scrub: true }
     });
   });
@@ -337,7 +346,7 @@
       onUpdate: s => { hbar.style.transform = `scaleX(${s.progress})`; } }
   });
   $$('[data-par]').forEach(v => {
-    gsap.fromTo(v, { xPercent: -6 }, { xPercent: 6, ease: 'none',
+    gsap.fromTo(v, { xPercent: -3 }, { xPercent: 3, ease: 'none',
       scrollTrigger: { trigger: v.closest('.panel'), containerAnimation: hTween, start: 'left right', end: 'right left', scrub: true } });
   });
   $$('.panel--card, .panel--media').forEach(p => {
@@ -363,7 +372,7 @@
       scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 15%', scrub: true } });
   });
   scards.forEach(c => {
-    gsap.from(c.querySelectorAll('h3, p, .scard__tags, .scard__art'), { y: 50, opacity: 0, stagger: .08, duration: 1, ease: 'power3.out',
+    gsap.from(c.querySelectorAll('h3, p, .scard__tags, .scard__media'), { y: 50, opacity: 0, stagger: .08, duration: 1, ease: 'power3.out',
       scrollTrigger: { trigger: c, start: 'top 70%' } });
   });
 

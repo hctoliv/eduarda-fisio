@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/eduarda-cut.webp" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -143,7 +143,7 @@
           <span class="panel__arrow" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
         </div>
 
-        <figure class="panel panel--media" data-cursor="Assistir">
+        <figure class="panel panel--media">
           <div class="panel__frame"><video src="video/casa.mp4" poster="video/casa.webp" muted loop playsinline preload="none" data-par></video></div>
           <figcaption><b>Sessão em casa.</b> Treino de marcha com caneleiras e cones, acompanhado de perto.</figcaption>
         </figure>
@@ -154,7 +154,7 @@
           <p>Nada de trânsito, escadas de clínica ou espera. A sessão chega até o paciente, e a energia fica para o tratamento.</p>
         </article>
 
-        <figure class="panel panel--media panel--tall" data-cursor="Assistir">
+        <figure class="panel panel--media panel--tall">
           <div class="panel__frame"><video src="video/passos.mp4" poster="video/passos.webp" muted loop playsinline preload="none" data-par></video></div>
           <figcaption><b>O treino é a vida real.</b> O piso, o espaço e os obstáculos da própria casa.</figcaption>
         </figure>
@@ -170,7 +170,7 @@
           <figcaption><b>No quarto.</b> A faixa elástica vai até a cama, e o exercício começa onde a pessoa está.</figcaption>
         </figure>
 
-        <figure class="panel panel--media" data-cursor="Assistir">
+        <figure class="panel panel--media">
           <div class="panel__frame"><video src="video/bola.mp4" poster="video/bola.webp" muted loop playsinline preload="none" data-par></video></div>
           <figcaption><b>Do jeitinho que dá.</b> Exercício adaptado na própria cama, com segurança.</figcaption>
         </figure>
@@ -268,7 +268,7 @@
             <p>Dores, lesões e limitações de músculos, ossos e articulações. Recuperação da força e da mobilidade para voltar a se mover com confiança.</p>
             <ul class="scard__tags"><li>Dor</li><li>Mobilidade</li><li>Fortalecimento</li></ul>
           </div>
-          <svg class="scard__art" viewBox="0 0 200 200" aria-hidden="true"><circle cx="70" cy="70" r="22"/><circle cx="130" cy="130" r="22"/><line x1="86" y1="86" x2="114" y2="114"/><circle cx="100" cy="100" r="92" class="o"/></svg>
+          <figure class="scard__media"><img src="img/area-trauma.webp" width="720" height="740" loading="lazy" decoding="async" alt="Eduarda atende paciente sentada na cama durante sessão de fisioterapia em casa"></figure>
         </article>
         <article class="scard scard--olive" data-scard>
           <span class="scard__idx">02</span>
@@ -277,7 +277,7 @@
             <p>Fôlego, condicionamento e resistência para as atividades do dia a dia, com exercício dosado e acompanhado de perto.</p>
             <ul class="scard__tags"><li>Condicionamento</li><li>Fôlego</li><li>Recuperação</li></ul>
           </div>
-          <svg class="scard__art" viewBox="0 0 200 200" aria-hidden="true"><path d="M10 100 H70 L82 60 L98 150 L112 80 L122 100 H190"/><circle cx="100" cy="100" r="92" class="o"/></svg>
+          <figure class="scard__media"><img src="img/area-cardio.webp" width="720" height="740" loading="lazy" decoding="async" alt="Eduarda orienta exercício com halteres para paciente de 80 anos na sala"></figure>
         </article>
         <article class="scard scard--ink" data-scard>
           <span class="scard__idx">03</span>
@@ -286,7 +286,7 @@
             <p>Equilíbrio, marcha, levantar da cadeira, subir degraus. Idosos funcionais e independentes, do jeitinho que cada um consegue.</p>
             <ul class="scard__tags"><li>Equilíbrio</li><li>Independência</li><li>Degraus</li></ul>
           </div>
-          <svg class="scard__art" viewBox="0 0 200 200" aria-hidden="true"><path d="M30 160 H70 V130 H110 V100 H150 V70 H180"/><circle cx="100" cy="100" r="92" class="o"/></svg>
+          <figure class="scard__media"><img src="img/area-idoso.webp" width="720" height="740" loading="lazy" decoding="async" alt="Paciente idoso com caneleiras faz treino de marcha na escada de agilidade no corredor"></figure>
         </article>
       </div>
     </div>
@@ -482,6 +482,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="main.js?v=2" defer></script>
+<script src="main.js?v=4" defer></script>
 </body>
 </html>

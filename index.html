@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="img/eduarda-cut.webp" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="preload" as="image" href="img/eduarda-cut.avif" type="image/avif" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -102,7 +102,7 @@
       <a href="#agendar" class="btn hero__cta-m">Agendar avaliação em casa <svg><use href="#arrow"/></svg></a>
 
       <div class="hero__figure" data-hero-fig>
-        <img src="img/eduarda-cut.webp" width="800" height="800" fetchpriority="high" decoding="async" alt="Eduarda Cristina, fisioterapeuta, de blazer branco, sorrindo com a mão apoiada no queixo">
+        <picture><source type="image/avif" srcset="img/eduarda-cut.avif"><img src="img/eduarda-cut.webp" width="800" height="800" fetchpriority="high" decoding="async" alt="Eduarda Cristina, fisioterapeuta, de blazer branco, sorrindo com a mão apoiada no queixo"></picture>
       </div>
 
       <aside class="hero__side" data-hero-side>
@@ -127,7 +127,7 @@
         <p class="manifesto__text" data-scrub>Muitas pessoas adiam a fisioterapia porque acham que precisam ir até uma clínica. Em diversos casos, o tratamento pode começar no <em>conforto da sua casa.</em></p>
       </div>
       <div class="manifesto__orb" data-orb aria-hidden="true">
-        <video src="video/casa.mp4" poster="video/casa.webp" muted loop playsinline preload="none"></video>
+        <video poster="video/casa.webp" muted loop playsinline preload="none"><source data-src="video/casa-sm.webm" type="video/webm" media="(max-width: 760px)"><source data-src="video/casa.webm" type="video/webm"><source data-src="video/casa.mp4" type="video/mp4"></video>
       </div>
     </div>
   </section>
@@ -144,7 +144,7 @@
         </div>
 
         <figure class="panel panel--media">
-          <div class="panel__frame"><video src="video/casa.mp4" poster="video/casa.webp" muted loop playsinline preload="none" data-par></video></div>
+          <div class="panel__frame"><video poster="video/casa.webp" muted loop playsinline preload="none" data-par><source data-src="video/casa-sm.webm" type="video/webm" media="(max-width: 760px)"><source data-src="video/casa.webm" type="video/webm"><source data-src="video/casa.mp4" type="video/mp4"></video></div>
           <figcaption><b>Sessão em casa.</b> Treino de marcha com caneleiras e cones, acompanhado de perto.</figcaption>
         </figure>
 
@@ -155,7 +155,7 @@
         </article>
 
         <figure class="panel panel--media panel--tall">
-          <div class="panel__frame"><video src="video/passos.mp4" poster="video/passos.webp" muted loop playsinline preload="none" data-par></video></div>
+          <div class="panel__frame"><video poster="video/passos.webp" muted loop playsinline preload="none" data-par><source data-src="video/passos-sm.webm" type="video/webm" media="(max-width: 760px)"><source data-src="video/passos.webm" type="video/webm"><source data-src="video/passos.mp4" type="video/mp4"></video></div>
           <figcaption><b>O treino é a vida real.</b> O piso, o espaço e os obstáculos da própria casa.</figcaption>
         </figure>
 
@@ -166,12 +166,12 @@
         </article>
 
         <figure class="panel panel--media panel--tall panel--photo">
-          <div class="panel__frame"><img src="img/casa-quarto.webp" width="900" height="883" loading="lazy" decoding="async" alt="Eduarda prepara a faixa elástica para o exercício na cama do paciente" data-par></div>
+          <div class="panel__frame"><picture><source type="image/avif" srcset="img/casa-quarto-480.avif 480w, img/casa-quarto.avif 900w" sizes="(max-width: 760px) 84vw, 46vw"><source type="image/webp" srcset="img/casa-quarto-480.webp 480w, img/casa-quarto.webp 900w" sizes="(max-width: 760px) 84vw, 46vw"><img src="img/casa-quarto.webp" width="900" height="883" loading="lazy" decoding="async" alt="Eduarda prepara a faixa elástica para o exercício na cama do paciente" data-par></picture></div>
           <figcaption><b>No quarto.</b> A faixa elástica vai até a cama, e o exercício começa onde a pessoa está.</figcaption>
         </figure>
 
         <figure class="panel panel--media">
-          <div class="panel__frame"><video src="video/bola.mp4" poster="video/bola.webp" muted loop playsinline preload="none" data-par></video></div>
+          <div class="panel__frame"><video poster="video/bola.webp" muted loop playsinline preload="none" data-par><source data-src="video/bola-sm.webm" type="video/webm" media="(max-width: 760px)"><source data-src="video/bola.webm" type="video/webm"><source data-src="video/bola.mp4" type="video/mp4"></video></div>
           <figcaption><b>Do jeitinho que dá.</b> Exercício adaptado na própria cama, com segurança.</figcaption>
         </figure>
 
@@ -182,12 +182,12 @@
         </article>
 
         <figure class="panel panel--media panel--photo">
-          <div class="panel__frame"><img src="img/casa-marcha.webp" width="900" height="883" loading="lazy" decoding="async" alt="Eduarda acompanha paciente de andador em treino de marcha no corredor de casa" data-par></div>
+          <div class="panel__frame"><picture><source type="image/avif" srcset="img/casa-marcha-480.avif 480w, img/casa-marcha.avif 900w" sizes="(max-width: 760px) 84vw, 46vw"><source type="image/webp" srcset="img/casa-marcha-480.webp 480w, img/casa-marcha.webp 900w" sizes="(max-width: 760px) 84vw, 46vw"><img src="img/casa-marcha.webp" width="900" height="883" loading="lazy" decoding="async" alt="Eduarda acompanha paciente de andador em treino de marcha no corredor de casa" data-par></picture></div>
           <figcaption><b>Passo a passo.</b> Treino de marcha no corredor, com fitas no chão e alguém do lado.</figcaption>
         </figure>
 
         <figure class="panel panel--media panel--tall panel--photo">
-          <div class="panel__frame"><img src="img/casa-sala.webp" width="560" height="700" loading="lazy" decoding="async" alt="Eduarda orienta paciente idosa em exercício de equilíbrio na sala de casa" data-par></div>
+          <div class="panel__frame"><picture><source type="image/avif" srcset="img/casa-sala-480.avif 480w, img/casa-sala.avif 560w" sizes="(max-width: 760px) 84vw, 46vw"><source type="image/webp" srcset="img/casa-sala-480.webp 480w, img/casa-sala.webp 560w" sizes="(max-width: 760px) 84vw, 46vw"><img src="img/casa-sala.webp" width="560" height="700" loading="lazy" decoding="async" alt="Eduarda orienta paciente idosa em exercício de equilíbrio na sala de casa" data-par></picture></div>
           <figcaption><b>Na sala.</b> Equilíbrio e força entre o sofá e a porta de casa.</figcaption>
         </figure>
       </div>
@@ -268,7 +268,7 @@
             <p>Dores, lesões e limitações de músculos, ossos e articulações. Recuperação da força e da mobilidade para voltar a se mover com confiança.</p>
             <ul class="scard__tags"><li>Dor</li><li>Mobilidade</li><li>Fortalecimento</li></ul>
           </div>
-          <figure class="scard__media"><img src="img/area-trauma.webp" width="720" height="740" loading="lazy" decoding="async" alt="Eduarda atende paciente sentada na cama durante sessão de fisioterapia em casa"></figure>
+          <figure class="scard__media"><picture><source type="image/avif" srcset="img/area-trauma-480.avif 480w, img/area-trauma.avif 720w" sizes="(max-width: 980px) 88vw, 34vw"><source type="image/webp" srcset="img/area-trauma-480.webp 480w, img/area-trauma.webp 720w" sizes="(max-width: 980px) 88vw, 34vw"><img src="img/area-trauma.webp" width="720" height="740" loading="lazy" decoding="async" alt="Eduarda atende paciente sentada na cama durante sessão de fisioterapia em casa"></picture></figure>
         </article>
         <article class="scard scard--olive" data-scard>
           <span class="scard__idx">02</span>
@@ -277,7 +277,7 @@
             <p>Fôlego, condicionamento e resistência para as atividades do dia a dia, com exercício dosado e acompanhado de perto.</p>
             <ul class="scard__tags"><li>Condicionamento</li><li>Fôlego</li><li>Recuperação</li></ul>
           </div>
-          <figure class="scard__media"><img src="img/area-cardio.webp" width="720" height="740" loading="lazy" decoding="async" alt="Eduarda orienta exercício com halteres para paciente de 80 anos na sala"></figure>
+          <figure class="scard__media"><picture><source type="image/avif" srcset="img/area-cardio-480.avif 480w, img/area-cardio.avif 720w" sizes="(max-width: 980px) 88vw, 34vw"><source type="image/webp" srcset="img/area-cardio-480.webp 480w, img/area-cardio.webp 720w" sizes="(max-width: 980px) 88vw, 34vw"><img src="img/area-cardio.webp" width="720" height="740" loading="lazy" decoding="async" alt="Eduarda orienta exercício com halteres para paciente de 80 anos na sala"></picture></figure>
         </article>
         <article class="scard scard--ink" data-scard>
           <span class="scard__idx">03</span>
@@ -286,7 +286,7 @@
             <p>Equilíbrio, marcha, levantar da cadeira, subir degraus. Idosos funcionais e independentes, do jeitinho que cada um consegue.</p>
             <ul class="scard__tags"><li>Equilíbrio</li><li>Independência</li><li>Degraus</li></ul>
           </div>
-          <figure class="scard__media"><img src="img/area-idoso.webp" width="720" height="740" loading="lazy" decoding="async" alt="Paciente idoso com caneleiras faz treino de marcha na escada de agilidade no corredor"></figure>
+          <figure class="scard__media"><picture><source type="image/avif" srcset="img/area-idoso-480.avif 480w, img/area-idoso.avif 720w" sizes="(max-width: 980px) 88vw, 34vw"><source type="image/webp" srcset="img/area-idoso-480.webp 480w, img/area-idoso.webp 720w" sizes="(max-width: 980px) 88vw, 34vw"><img src="img/area-idoso.webp" width="720" height="740" loading="lazy" decoding="async" alt="Paciente idoso com caneleiras faz treino de marcha na escada de agilidade no corredor"></picture></figure>
         </article>
       </div>
     </div>
@@ -324,7 +324,7 @@
       <figure class="about__photo portrait" data-clip data-portrait>
         <div class="portrait__tilt" data-tilt>
           <div class="portrait__arch" data-arch><i></i><i></i></div>
-          <img class="portrait__fig" src="img/eduarda-cut.webp" width="800" height="800" loading="lazy" alt="Eduarda Cristina, fisioterapeuta, de blazer branco, sorrindo" data-fig>
+          <picture><source type="image/avif" srcset="img/eduarda-cut.avif"><img class="portrait__fig" src="img/eduarda-cut.webp" width="800" height="800" loading="lazy" alt="Eduarda Cristina, fisioterapeuta, de blazer branco, sorrindo" data-fig></picture>
           <svg class="portrait__badge" viewBox="0 0 120 120" aria-hidden="true">
             <defs><path id="ring" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
             <text><textPath href="#ring">Fisioterapia domiciliar · Belém-PA · CREFITO 12 · </textPath></text>
@@ -375,25 +375,25 @@
     <div class="reels" data-reels>
       <div class="reels__track">
         <a class="reel" href="https://www.instagram.com/reel/DgF5w14ht7B/" target="_blank" rel="noopener noreferrer">
-          <video data-src="video/reel-80anos.mp4" poster="video/reel-80anos.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <video poster="video/reel-80anos.webp" muted loop playsinline preload="none" aria-hidden="true"><source data-src="video/reel-80anos-sm.webm" type="video/webm" media="(max-width: 760px)"><source data-src="video/reel-80anos.webm" type="video/webm"><source data-src="video/reel-80anos.mp4" type="video/mp4"></video>
           <span class="reel__cap"><b>80 anos</b>e nada de ficar só no exercício sentado</span>
           <span class="reel__play" aria-hidden="true"></span>
           <span class="sr-only">Ver o Reel no Instagram: paciente de 80 anos em treino de marcha com caneleiras</span>
         </a>
         <a class="reel" href="https://www.instagram.com/reel/DggIBL0RhTn/" target="_blank" rel="noopener noreferrer">
-          <video data-src="video/reel-avo.mp4" poster="video/reel-avo.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <video poster="video/reel-avo.webp" muted loop playsinline preload="none" aria-hidden="true"><source data-src="video/reel-avo-sm.webm" type="video/webm" media="(max-width: 760px)"><source data-src="video/reel-avo.webm" type="video/webm"><source data-src="video/reel-avo.mp4" type="video/mp4"></video>
           <span class="reel__cap"><b>Eles amam</b>equilíbrio e força na sala de casa</span>
           <span class="reel__play" aria-hidden="true"></span>
           <span class="sr-only">Ver o Reel no Instagram: exercícios de equilíbrio com paciente idosa na sala</span>
         </a>
         <a class="reel" href="https://www.instagram.com/reel/DfkMsl7Bdkt/" target="_blank" rel="noopener noreferrer">
-          <video data-src="video/reel-primeiro-passo.mp4" poster="video/reel-primeiro-passo.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <video poster="video/reel-primeiro-passo.webp" muted loop playsinline preload="none" aria-hidden="true"><source data-src="video/reel-primeiro-passo-sm.webm" type="video/webm" media="(max-width: 760px)"><source data-src="video/reel-primeiro-passo.webm" type="video/webm"><source data-src="video/reel-primeiro-passo.mp4" type="video/mp4"></video>
           <span class="reel__cap"><b>Cada evolução</b>o primeiro passo depende de muitos outros</span>
           <span class="reel__play" aria-hidden="true"></span>
           <span class="sr-only">Ver o Reel no Instagram: evolução de paciente após fratura</span>
         </a>
         <a class="reel" href="https://www.instagram.com/reel/DfR3tKxBpG0/" target="_blank" rel="noopener noreferrer">
-          <video data-src="video/reel-garotas.mp4" poster="video/reel-garotas.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <video poster="video/reel-garotas.webp" muted loop playsinline preload="none" aria-hidden="true"><source data-src="video/reel-garotas-sm.webm" type="video/webm" media="(max-width: 760px)"><source data-src="video/reel-garotas.webm" type="video/webm"><source data-src="video/reel-garotas.mp4" type="video/mp4"></video>
           <span class="reel__cap"><b>Sem escritório</b>e com muito movimento</span>
           <span class="reel__play" aria-hidden="true"></span>
           <span class="sr-only">Ver o Reel no Instagram: rotina de atendimentos domiciliares</span>
@@ -404,13 +404,13 @@
     <p class="wrap feed__more">Mais publicações</p>
     <div class="feed__rail" data-rail data-cursor="Arraste" tabindex="0" aria-label="Publicações recentes do Instagram">
       <div class="feed__track" data-rail-track>
-        <a class="post" href="https://www.instagram.com/p/DayZCzllil1/" target="_blank" rel="noopener"><img src="img/ig-DayZCzllil1.webp" width="640" height="800" loading="lazy" alt="Post: quando o atendimento domiciliar é a melhor opção?"></a>
-        <a class="post" href="https://www.instagram.com/reel/DcLdKwsBOJz/" target="_blank" rel="noopener"><img src="img/ig-DcLdKwsBOJz.webp" width="640" height="1136" loading="lazy" alt="Reel: paciente idoso em exercício com caneleiras durante atendimento"></a>
-        <a class="post" href="https://www.instagram.com/p/DcQlECjjbKU/" target="_blank" rel="noopener"><img src="img/ig-DcQlECjjbKU.webp" width="640" height="800" loading="lazy" alt="Post: hábitos que seu corpo agradece"></a>
-        <a class="post" href="https://www.instagram.com/reel/DccA4rFhhSn/" target="_blank" rel="noopener"><img src="img/ig-DccA4rFhhSn.webp" width="640" height="1136" loading="lazy" alt="Reel: acho chique idoso fazer abdominal do jeitinho que ele consegue"></a>
-        <a class="post" href="https://www.instagram.com/p/Db8D51xjQjG/" target="_blank" rel="noopener"><img src="img/ig-Db8D51xjQjG.webp" width="640" height="800" loading="lazy" alt="Post: meu top 5 exercícios favoritos com cicloergômetro"></a>
-        <a class="post" href="https://www.instagram.com/reel/DcQuRAdBg-r/" target="_blank" rel="noopener"><img src="img/ig-DcQuRAdBg-r.webp" width="640" height="1136" loading="lazy" alt="Reel: sinto meu ombro mais para frente, pareço curvado"></a>
-        <a class="post" href="https://www.instagram.com/p/DcOAQuHlpFZ/" target="_blank" rel="noopener"><img src="img/ig-DcOAQuHlpFZ.webp" width="640" height="800" loading="lazy" alt="Post: eu sou fisioterapeuta"></a>
+        <a class="post" href="https://www.instagram.com/p/DayZCzllil1/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="img/ig-DayZCzllil1-480.avif 480w, img/ig-DayZCzllil1.avif 640w" sizes="(max-width: 960px) 220px, 23vw"><source type="image/webp" srcset="img/ig-DayZCzllil1-480.webp 480w, img/ig-DayZCzllil1.webp 640w" sizes="(max-width: 960px) 220px, 23vw"><img src="img/ig-DayZCzllil1.webp" width="640" height="800" loading="lazy" alt="Post: quando o atendimento domiciliar é a melhor opção?"></picture></a>
+        <a class="post" href="https://www.instagram.com/reel/DcLdKwsBOJz/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="img/ig-DcLdKwsBOJz-480.avif 480w, img/ig-DcLdKwsBOJz.avif 640w" sizes="(max-width: 960px) 220px, 23vw"><source type="image/webp" srcset="img/ig-DcLdKwsBOJz-480.webp 480w, img/ig-DcLdKwsBOJz.webp 640w" sizes="(max-width: 960px) 220px, 23vw"><img src="img/ig-DcLdKwsBOJz.webp" width="640" height="1136" loading="lazy" alt="Reel: paciente idoso em exercício com caneleiras durante atendimento"></picture></a>
+        <a class="post" href="https://www.instagram.com/p/DcQlECjjbKU/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="img/ig-DcQlECjjbKU-480.avif 480w, img/ig-DcQlECjjbKU.avif 640w" sizes="(max-width: 960px) 220px, 23vw"><source type="image/webp" srcset="img/ig-DcQlECjjbKU-480.webp 480w, img/ig-DcQlECjjbKU.webp 640w" sizes="(max-width: 960px) 220px, 23vw"><img src="img/ig-DcQlECjjbKU.webp" width="640" height="800" loading="lazy" alt="Post: hábitos que seu corpo agradece"></picture></a>
+        <a class="post" href="https://www.instagram.com/reel/DccA4rFhhSn/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="img/ig-DccA4rFhhSn-480.avif 480w, img/ig-DccA4rFhhSn.avif 640w" sizes="(max-width: 960px) 220px, 23vw"><source type="image/webp" srcset="img/ig-DccA4rFhhSn-480.webp 480w, img/ig-DccA4rFhhSn.webp 640w" sizes="(max-width: 960px) 220px, 23vw"><img src="img/ig-DccA4rFhhSn.webp" width="640" height="1136" loading="lazy" alt="Reel: acho chique idoso fazer abdominal do jeitinho que ele consegue"></picture></a>
+        <a class="post" href="https://www.instagram.com/p/Db8D51xjQjG/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="img/ig-Db8D51xjQjG-480.avif 480w, img/ig-Db8D51xjQjG.avif 640w" sizes="(max-width: 960px) 220px, 23vw"><source type="image/webp" srcset="img/ig-Db8D51xjQjG-480.webp 480w, img/ig-Db8D51xjQjG.webp 640w" sizes="(max-width: 960px) 220px, 23vw"><img src="img/ig-Db8D51xjQjG.webp" width="640" height="800" loading="lazy" alt="Post: meu top 5 exercícios favoritos com cicloergômetro"></picture></a>
+        <a class="post" href="https://www.instagram.com/reel/DcQuRAdBg-r/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="img/ig-DcQuRAdBg-r-480.avif 480w, img/ig-DcQuRAdBg-r.avif 640w" sizes="(max-width: 960px) 220px, 23vw"><source type="image/webp" srcset="img/ig-DcQuRAdBg-r-480.webp 480w, img/ig-DcQuRAdBg-r.webp 640w" sizes="(max-width: 960px) 220px, 23vw"><img src="img/ig-DcQuRAdBg-r.webp" width="640" height="1136" loading="lazy" alt="Reel: sinto meu ombro mais para frente, pareço curvado"></picture></a>
+        <a class="post" href="https://www.instagram.com/p/DcOAQuHlpFZ/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="img/ig-DcOAQuHlpFZ-480.avif 480w, img/ig-DcOAQuHlpFZ.avif 640w" sizes="(max-width: 960px) 220px, 23vw"><source type="image/webp" srcset="img/ig-DcOAQuHlpFZ-480.webp 480w, img/ig-DcOAQuHlpFZ.webp 640w" sizes="(max-width: 960px) 220px, 23vw"><img src="img/ig-DcOAQuHlpFZ.webp" width="640" height="800" loading="lazy" alt="Post: eu sou fisioterapeuta"></picture></a>
       </div>
     </div>
   </section>
@@ -482,6 +482,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=5" defer></script>
 </body>
 </html>

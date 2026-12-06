@@ -61,7 +61,12 @@
   const vio = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
     if (e.isIntersecting) {
-      if (v.dataset.src && !v.getAttribute('src')) v.src = v.dataset.src;
+      // carrega só quando aparece: WebM leve no celular, WebM no desktop, MP4 de reserva
+      if (!v.dataset.loaded) {
+        v.dataset.loaded = '1';
+        $$('source[data-src]', v).forEach(s => { s.src = s.dataset.src; });
+        v.load();
+      }
       if (!reduce) v.play().catch(() => {});
     } else v.pause();
   }), { threshold: .1 });
@@ -232,12 +237,14 @@
   /* ================= ticker ================= */
   const tick = $('.ticker__track');
   tick.innerHTML += tick.innerHTML;
-  let tk = 0;
+  let tk = 0, tickOn = false, tickW = 0;
+  new IntersectionObserver(([e]) => { tickOn = e.isIntersecting; if (tickOn) tickW = tick.scrollWidth / 2; }).observe(tick);
   const tickLoop = () => {
-    tk -= (reduce ? 0 : .5) + Math.abs(scrollVel) * .5;
-    const w = tick.scrollWidth / 2;
-    if (w && tk <= -w) tk += w;
-    tick.style.transform = `translate3d(${tk}px,0,0)`;
+    if (tickOn) {
+      tk -= (reduce ? 0 : .5) + Math.abs(scrollVel) * .5;
+      if (tickW && tk <= -tickW) tk += tickW;
+      tick.style.transform = `translate3d(${tk}px,0,0)`;
+    }
     requestAnimationFrame(tickLoop);
   };
   tickLoop();
@@ -302,7 +309,7 @@
     .fromTo('[data-hero-side], .hero__hint', { y: 0, opacity: 1 }, { y: -60, opacity: 0, ease: 'power1.in', duration: .45, immediateRender: false }, 0)
     .to('.hero__rings', { scale: 1.35, opacity: .3, ease: 'none', duration: 1 }, 0);
   // a próxima seção sobe por cima e o palco recua
-  gsap.fromTo(stage, { scale: 1, borderRadius: 0, filter: 'brightness(1)' }, { scale: .9, borderRadius: 28, filter: 'brightness(.45)', ease: 'none',
+  gsap.fromTo(stage, fine ? { scale: 1, borderRadius: 0, filter: 'brightness(1)' } : { scale: 1, borderRadius: 0, opacity: 1 }, { ...(fine ? { filter: 'brightness(.45)' } : { opacity: .55 }), scale: .9, borderRadius: 28, ease: 'none',
     scrollTrigger: { trigger: '[data-manifesto]', start: 'top bottom', end: 'top top', scrub: true } });
 
   if (fine) {
@@ -368,7 +375,7 @@
   scards.forEach((c, i) => {
     const next = scards[i + 1];
     if (!next) return;
-    gsap.fromTo(c, { scale: 1, filter: 'brightness(1)' }, { scale: .9, filter: 'brightness(.6)', ease: 'none',
+    gsap.fromTo(c, fine ? { scale: 1, filter: 'brightness(1)' } : { scale: 1 }, { scale: .9, ...(fine ? { filter: 'brightness(.6)' } : {}), ease: 'none',
       scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 15%', scrub: true } });
   });
   scards.forEach(c => {
@@ -423,7 +430,10 @@
     heroImg.complete ? Promise.resolve() : new Promise(r => { heroImg.onload = heroImg.onerror = r; }),
     document.fonts ? document.fonts.ready : Promise.resolve()
   ]);
-  const cap = new Promise(r => setTimeout(r, 4000));
+  // a abertura completa aparece uma vez por sessão; na volta ela é curta
+  let seen = false;
+  try { seen = sessionStorage.getItem('ef-intro') === '1'; sessionStorage.setItem('ef-intro', '1'); } catch (e) {}
+  const cap = new Promise(r => setTimeout(r, seen ? 900 : 3000));
   const counter = { v: 0 };
   const intro = gsap.timeline({ paused: true });
   intro
@@ -442,7 +452,8 @@
 
   gsap.to('.loader__mark circle', { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' });
   const countTween = gsap.to(counter, { v: 92, duration: 1.4, ease: 'power2.out', onUpdate: () => { count.textContent = Math.round(counter.v); } });
-  Promise.race([Promise.all([ready, new Promise(r => setTimeout(r, 1400))]), cap]).then(() => {
+  if (seen) intro.timeScale(1.6);
+  Promise.race([Promise.all([ready, new Promise(r => setTimeout(r, seen ? 250 : (fine ? 1400 : 900)))]), cap]).then(() => {
     countTween.kill();
     gsap.to(counter, { v: 100, duration: .35, ease: 'power1.out', onUpdate: () => { count.textContent = Math.round(counter.v); }, onComplete: () => intro.play() });
   });

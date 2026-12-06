@@ -528,3 +528,13 @@ button { font: inherit; }
   .mstep p { font-size: 15px; }
   .hero__tagline { font-size: clamp(36px, 10.5vw, 48px); }
 }
+
+/* ============ leveza no celular ============ */
+picture { display: contents; }
+@media (hover: none), (max-width: 980px) {
+  .grain { display: none; }
+  .nav.is-solid { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(35,29,31,.96); }
+  .nav.is-light.is-solid { background: rgba(251,248,244,.97); }
+  .reel__play { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(30,24,26,.45); }
+  .hero__figure img { filter: none; }
+}
